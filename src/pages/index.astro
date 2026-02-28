@@ -1,17 +1,36 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
 
+const proyectos = await getCollection('proyectos');
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Azael | Backend Developer">
+	<section class="py-20 text-center">
+		<h1 class="text-6xl font-black tracking-tighter">
+			Hola, soy <span class="text-orange-500">Azael</span>
+		</h1>
+		<p class="mt-6 text-xl text-slate-400 max-w-2xl mx-auto">
+			Desarrollador enfocado en construir soluciones robustas con <span class="text-white font-semibold">Java</span> y tecnologías web modernas.
+		</p>
+	</section>
+
+	<section id="proyectos" class="py-20">
+		<h2 class="text-3xl font-bold mb-10">Proyectos Destacados</h2>
+		<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+			{proyectos.map(p => (
+				<div class="group p-8 border border-white/10 rounded-2xl bg-white/5 hover:border-orange-500/50 transition-all">
+					<h3 class="text-2xl font-bold group-hover:text-orange-400 transition">{p.data.title}</h3>
+					<p class="text-slate-400 mt-4 leading-relaxed">{p.data.description}</p>
+					<div class="flex gap-2 mt-6">
+						{p.data.tags.map(tag => (
+							<span class="text-xs font-mono bg-orange-500/10 text-orange-400 px-3 py-1 rounded-full">
+								{tag}
+							</span>
+						))}
+					</div>
+				</div>
+			))}
+		</div>
+	</section>
+</Layout>
