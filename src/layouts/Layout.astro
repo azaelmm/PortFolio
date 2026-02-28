@@ -1,4 +1,6 @@
 ---
+import '../styles/global.css';
+
 interface Props {
 	title: string;
 }
@@ -25,8 +27,9 @@ const { title } = Astro.props;
 			</div>
 		</nav>
 
-		<main class="max-w-5xl mx-auto p-6">
-			<slot /> </main>
+		<main class="max-w-6xl mx-auto p-4 md:p-10">
+        	<slot />
+    	</main>
 
 		<footer class="text-center p-20 text-slate-500 text-sm">
 			© 2026 - Hecho con Astro & TypeScript
